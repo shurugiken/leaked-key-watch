@@ -1,0 +1,7 @@
+title = "Public source scan"
+[extend]
+useDefault = true
+
+# The optional local test environment is generated and never committed.
+[allowlist]
+paths = ['''(?:^|[\\/])\.venv[\\/]''']
