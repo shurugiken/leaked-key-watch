@@ -1,5 +1,7 @@
 # Leaked key watch
 
+## What it does
+
 Scan the current public files of a GitHub account and its public gists, plus pages you list, for recognizable credential patterns. Findings contain a rule name and a source number, with the value replaced by `[REDACTED]`.
 
 A small daily check can catch an accidental credential copy before it stays unnoticed. This tool reports findings and coverage gaps; it does not revoke keys or change the scanned sources.
@@ -47,6 +49,16 @@ python -m unittest discover -s tests -v
 
 CI runs the same tests through pytest. Test fixtures construct fake credentials at runtime. Each test invokes the CLI as a process and parses its JSON.
 
-## Limits
+## Current limitations
 
-This is a snapshot check of public default branches and current public gists. It does not inspect commit history, private repositories, gist revisions or unlisted website assets. It does not validate a detected key with its provider. Pattern coverage is deliberately small and can miss credentials or flag examples. Responses are capped at 2 MiB; listings stop after 20 pages. Truncated or failed sources produce partial coverage. There is no saved baseline or alert deduplication, so daily matches repeat. No live-account or Telegram delivery claim is made by the offline tests.
+- It checks what is public right now: default branches, current gists and the pages you list. Commit history, gist revisions, private repos and unlisted files are skipped.
+- There is no saved baseline, so the same finding comes back every day.
+- The pattern list is small. It can miss a credential or flag an example, and it never tests whether a key works.
+- Responses stop at 2 MiB and listings at 20 pages. Anything cut off is reported as partial coverage.
+- If one file in a repo fails to load, the rest of that repo is skipped and the report says the scan was incomplete.
+- The tests run on sample data. They do not prove coverage of a live account or delivery to Telegram.
+
+## What's next
+
+- Keep scanning a repo after one file fails, and count the files that were missed.
+- Remember past findings so the daily report only shows new ones.
